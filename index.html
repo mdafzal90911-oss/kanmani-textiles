@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanmani Textiles - Catalog, Stamp & Scratch Card</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #fdf8f5; color: #2b2b2b; padding-bottom: 40px; }
+    header { background: #7b1e3a; color: #fff; text-align: center; padding: 20px 15px; }
+    header h1 { font-size: 22px; letter-spacing: 0.5px; }
+    header p { font-size: 13px; opacity: 0.9; margin-top: 4px; }
+
+    /* Tabs */
+    .tabs { display: flex; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 10; }
+    .tab { flex: 1; text-align: center; padding: 12px 5px; font-size: 14px; font-weight: 600; color: #666; cursor: pointer; border-bottom: 3px solid transparent; }
+    .tab.active { color: #7b1e3a; border-bottom-color: #7b1e3a; }
+
+    .container { max-width: 500px; margin: 16px auto; padding: 0 14px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Catalog Cards */
+    .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .product-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .product-img { width: 100%; height: 160px; object-fit: cover; background: #f2e8e3; display: flex; align-items: center; justify-content: center; color: #7b1e3a; font-weight: 600; font-size: 13px; padding: 8px; text-align: center; }
+    .product-info { padding: 10px; }
+    .product-title { font-size: 14px; font-weight: 600; }
+    .product-price { color: #7b1e3a; font-weight: 700; margin: 4px 0 8px; font-size: 15px; }
+    .btn { display: block; width: 100%; text-align: center; padding: 8px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600; border: none; cursor: pointer; }
+    .btn-wa { background: #25D366; color: #fff; }
+    .btn-ig { background: #E1306C; color: #fff; margin-top: 12px; }
+    .btn-primary { background: #7b1e3a; color: #fff; margin-top: 10px; padding: 11px; }
+
+    /* Stamp Card */
+    .card-box { background: #fff; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 3px 12px rgba(0,0,0,0.07); }
+    .stamps-row { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+    .stamp { width: 48px; height: 48px; border-radius: 50%; border: 2px dashed #7b1e3a; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #7b1e3a; font-weight: bold; }
+    .stamp.filled { background: #7b1e3a; color: #fff; border-style: solid; }
+    .reward-msg { background: #fff3f6; border: 1px solid #f5c2d1; color: #7b1e3a; padding: 10px; border-radius: 10px; font-weight: 600; font-size: 14px; margin-top: 10px; }
+
+    /* Scratch Card */
+    .scratch-wrap { position: relative; width: 280px; height: 150px; margin: 20px auto; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.12); user-select: none; }
+    .scratch-prize { position: absolute; inset: 0; background: #fff8e1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; text-align: center; }
+    .scratch-prize h3 { color: #7b1e3a; font-size: 19px; }
+    .scratch-prize p { font-size: 13px; color: #555; margin-top: 5px; }
+    #scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Kanmani Textiles</h1>
+    <p>Sarees • Nighties • Tops | Madurai</p>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('catalog', this)">Catalog</div>
+    <div class="tab" onclick="showTab('stamp', this)">Stamp Card</div>
+    <div class="tab" onclick="showTab('scratch', this)">Scratch Card</div>
+  </div>
+
+  <div class="container">
+    <!-- TAB 1: CATALOG -->
+    <div id="catalog" class="section active">
+      <div class="product-grid" id="productList"></div>
+      <a class="btn btn-ig" href="https://instagram.com/kanmani_textiles" target="_blank">Follow @kanmani_textiles on Instagram</a>
+    </div>
+
+    <!-- TAB 2: STAMP CARD -->
+    <div id="stamp" class="section">
+      <div class="card-box">
+        <h2 id="stampTitle">0 of 5 Stamps</h2>
+        <p style="font-size:13px;color:#666;margin-top:4px;">Collect 5 stamps to unlock your free gift!</p>
+        <div class="stamps-row" id="stampsRow"></div>
+        <div class="reward-msg" id="rewardMsg">Shop & collect your first stamp today!</div>
+        <button class="btn btn-primary" onclick="addStampAdmin()">+ Add Stamp (Shop Staff PIN)</button>
+        <button class="btn" style="margin-top:8px;background:#eee;color:#444;" onclick="resetStampsAdmin()">Reset Card (After Gift Claim)</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: SCRATCH CARD -->
+    <div id="scratch" class="section">
+      <div class="card-box">
+        <h2>Scratch & Win Gift!</h2>
+        <p style="font-size:13px;color:#666;margin-top:4px;">Use your finger to scratch the silver box below</p>
+        <div class="scratch-wrap">
+          <div class="scratch-prize">
+            <h3 id="prizeText">🎁 Gift from Kanmani Textiles!</h3>
+            <p>Show this screen at counter to claim your gift</p>
+          </div>
+          <canvas id="scratchCanvas" width="280" height="150"></canvas>
+        </div>
+        <button class="btn btn-primary" onclick="resetScratch()">New Scratch Card (Staff)</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ====== UNGA DETAILS ======
+  const WHATSAPP_NUMBER = "919092531833";
+  const ADMIN_PIN = "6346"; // <-- Inga mattum unga secret PIN podunga
+  const TOTAL_STAMPS = 5;
+  const SCRATCH_GIFT = "🎁 Gift from Kanmani Textiles!";
+
+  const PRODUCTS = [
+    { name: "Soft Cotton Saree", price: "₹650", img: "" },
+    { name: "Daily Wear Nighty", price: "₹350", img: "" },
+    { name: "Trendy Kurti Top", price: "₹450", img: "" },
+    { name: "Silk Blend Saree", price: "₹1,250", img: "" }
+  ];
+  // ==========================
+
+  function showTab(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+  }
+
+  const list = document.getElementById('productList');
+  PRODUCTS.forEach(p => {
+    const msg = encodeURIComponent(`Hi Kanmani Textiles, I want to order: ${p.name} (${p.price})`);
+    const imgHtml = p.img
+      ? `<img src="${p.img}" class="product-img" alt="${p.name}" />`
+      : `<div class="product-img">${p.name}</div>`;
+    list.innerHTML += `
+      <div class="product-card">
+        ${imgHtml}
+        <div class="product-info">
+          <div class="product-title">${p.name}</div>
+          <div class="product-price">${p.price}</div>
+          <a class="btn btn-wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank">Order on WhatsApp</a>
+        </div>
+      </div>`;
+  });
+
+  let stamps = parseInt(localStorage.getItem('kt_stamps') || '0', 10);
+  function renderStamps() {
+    document.getElementById('stampTitle').textContent = `${stamps} of ${TOTAL_STAMPS} Stamps`;
+    const row = document.getElementById('stampsRow');
+    row.innerHTML = '';
+    for (let i = 1; i <= TOTAL_STAMPS; i++) {
+      row.innerHTML += `<div class="stamp ${i <= stamps ? 'filled' : ''}">${i <= stamps ? '✓' : i}</div>`;
+    }
+    const msg = document.getElementById('rewardMsg');
+    if (stamps >= TOTAL_STAMPS) {
+      msg.textContent = "🎉 Congratulations! You unlocked your FREE GIFT! Show this at counter.";
+    } else {
+      msg.textContent = `Collect ${TOTAL_STAMPS - stamps} more stamp(s) for your free gift!`;
+    }
+  }
+  function addStampAdmin() {
+    const pin = prompt("Enter Shop Staff PIN:");
+    if (pin !== ADMIN_PIN) return alert("Wrong PIN!");
+    if (stamps < TOTAL_STAMPS) {
+      stamps++;
+      localStorage.setItem('kt_stamps', stamps);
+      renderStamps();
+    } else {
+      alert("Already 5/5 stamps! Claim gift and reset.");
+    }
+  }
+  function resetStampsAdmin() {
+    const pin = prompt("Enter Shop Staff PIN to reset:");
+    if (pin !== ADMIN_PIN) return alert("Wrong PIN!");
+    stamps = 0;
+    localStorage.setItem('kt_stamps', 0);
+    renderStamps();
+  }
+  renderStamps();
+
+  document.getElementById('prizeText').textContent = SCRATCH_GIFT;
+  const canvas = document.getElementById('scratchCanvas');
+  const ctx = canvas.getContext('2d');
+  let isDrawing = false;
+
+  function initScratch() {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#c0c0c0';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#555';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('SCRATCH HERE', canvas.width / 2, canvas.height / 2 + 5);
+  }
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+    return { x, y };
+  }
+  function scratch(e) {
+    if (!isDrawing) return;
+    e.preventDefault();
+    const { x, y } = getPos(e);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, 22, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  canvas.addEventListener('mousedown', () => isDrawing = true);
+  canvas.addEventListener('mouseup', () => isDrawing = false);
+  canvas.addEventListener('mousemove', scratch);
+  canvas.addEventListener('touchstart', () => isDrawing = true);
+  canvas.addEventListener('touchend', () => isDrawing = false);
+  canvas.addEventListener('touchmove', scratch, { passive: false });
+  function resetScratch() {
+    const pin = prompt("Enter Shop Staff PIN:");
+    if (pin !== ADMIN_PIN) return alert("Wrong PIN!");
+    initScratch();
+  }
+  initScratch();
+</script>
+</body>
+</html>
