@@ -3,456 +3,329 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanmani Textiles — Madurai</title>
+  <title>Kanmani Textiles - Catalog, Stamp Card & Scratch Gift</title>
   <style>
-    :root {
-      --maroon: #6e1428;
-      --maroon-dark: #4f0c1b;
-      --cream: #faf6f2;
-      --card: #ffffff;
-      --text: #1f1a1c;
-      --muted: #6b5f63;
-      --green: #25d366;
-      --border: #eadfe2;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--cream); color: var(--text); padding-bottom: 40px; }
-    header {
-      background: var(--maroon);
-      color: #fff;
-      text-align: center;
-      padding: 18px 14px;
+    body { background: #fdf8f5; color: #222; padding-bottom: 40px; }
+    header { background: #7b1e3a; color: #fff; padding: 18px 16px; text-align: center; }
+    header h1 { font-size: 22px; letter-spacing: 0.4px; }
+    header p { font-size: 13px; opacity: 0.92; margin-top: 4px; line-height: 1.45; }
+    .social-bar { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px; text-decoration: none;
+      font-size: 13px; font-weight: 600; color: #fff;
     }
-    header h1 { font-size: 1.35rem; font-weight: 700; }
-    header p { font-size: 0.85rem; opacity: 0.92; margin-top: 4px; }
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .tab-btn {
-      padding: 13px 6px;
-      border: none;
-      background: transparent;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--muted);
-      cursor: pointer;
-      border-bottom: 3px solid transparent;
-    }
-    .tab-btn.active { color: var(--maroon); border-bottom-color: var(--maroon); }
-    .container { max-width: 540px; margin: 16px auto; padding: 0 14px; }
-    .panel { display: none; }
-    .panel.active { display: block; }
+    .insta-btn { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+    .wa-btn { background: #16a34a; }
+
+    .tabs { display: flex; background: #fff; border-bottom: 1px solid #e5d5dc; position: sticky; top: 0; z-index: 10; }
+    .tab { flex: 1; text-align: center; padding: 13px 8px; font-weight: 600; font-size: 14px; color: #555; cursor: pointer; border-bottom: 3px solid transparent; }
+    .tab.active { color: #7b1e3a; border-bottom-color: #7b1e3a; }
+
+    .container { max-width: 760px; margin: 16px auto; padding: 0 14px; }
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .product {
-      background: var(--card);
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-    }
-    .thumb {
-      height: 135px;
-      background: #efe7e4;
-      color: var(--maroon);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-    .p-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .p-title { font-weight: 700; font-size: 0.92rem; }
-    .p-price { color: var(--maroon); font-weight: 700; font-size: 0.95rem; }
-    .wa-btn {
-      margin-top: auto;
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      background: var(--green);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 9px 8px;
-      border-radius: 9px;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 20px 16px;
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-    .stamps {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin: 18px 0;
-      flex-wrap: wrap;
-    }
+    .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .thumb { height: 130px; background: #efe6ea; display: flex; align-items: center; justify-content: center; color: #7b1e3a; font-weight: 700; text-align: center; padding: 10px; }
+    .card-body { padding: 12px; }
+    .title { font-size: 15px; font-weight: 700; }
+    .price { color: #7b1e3a; font-weight: 700; margin: 4px 0 10px; }
+    .btn { width: 100%; border: none; border-radius: 8px; padding: 10px; font-weight: 600; cursor: pointer; font-size: 14px; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-primary { background: #7b1e3a; color: #fff; }
+    .btn-outline { background: #fff; color: #7b1e3a; border: 1.5px solid #7b1e3a; }
+
+    .panel { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 16px 0; }
     .stamp {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 2px dashed var(--maroon);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: var(--maroon);
-      font-size: 1rem;
+      aspect-ratio: 1; border-radius: 12px; border: 2px dashed #c8a2b2;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 700; color: #7b1e3a; background: #fdf4f7;
     }
-    .stamp.done {
-      background: var(--maroon);
-      color: #fff;
-      border-style: solid;
-    }
-    .status-box {
-      background: #fdf2f4;
-      border: 1px solid #f0ccd4;
-      color: var(--maroon);
-      padding: 11px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-    }
-    .btn {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-    .btn-primary { background: var(--maroon); color: #fff; }
-    .btn-secondary { background: #eee8ea; color: var(--text); }
-    .req-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-      text-align: left;
-      background: #fffdfb;
-    }
-    .req-actions { display: flex; gap: 8px; margin-top: 8px; }
-    .req-actions button { flex: 1; margin-top: 0; padding: 9px; font-size: 0.85rem; }
-    .small-muted { color: var(--muted); font-size: 0.8rem; margin-top: 8px; }
-    .scratch-wrap {
-      position: relative;
-      width: 100%;
-      height: 170px;
-      border-radius: 14px;
-      overflow: hidden;
-      margin: 14px 0;
-      border: 1px solid var(--border);
-    }
-    .scratch-prize {
-      position: absolute;
-      inset: 0;
-      background: #fbf3d9;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-    .scratch-prize h3 { color: var(--maroon); font-size: 1.15rem; margin-top: 4px; }
-    canvas#scratchCanvas { position: relative; width: 100%; height: 100%; display: block; touch-action: none; }
+    .stamp.done { border-style: solid; background: #7b1e3a; color: #fff; }
+    .status-box { background: #fff8e7; border: 1px solid #f3d28b; border-radius: 10px; padding: 12px; margin: 12px 0; font-size: 14px; }
+    .req-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1px solid #eee; border-radius: 10px; margin-top: 8px; gap: 8px; }
+    .req-actions { display: flex; gap: 6px; }
+    .small-btn { border: none; border-radius: 7px; padding: 7px 11px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .accept { background: #16a34a; color: #fff; }
+    .reject { background: #dc2626; color: #fff; }
+
+    .scratch-wrap { position: relative; width: 100%; max-width: 340px; height: 170px; margin: 16px auto; border-radius: 14px; overflow: hidden; border: 2px solid #7b1e3a; }
+    .prize { position: inset 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff7ed; color: #7b1e3a; font-weight: 800; font-size: 20px; text-align: center; padding: 12px; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+    .hidden { display: none; }
+    input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; margin-top: 8px; font-size: 15px; }
+    footer { text-align: center; margin-top: 24px; font-size: 13px; color: #666; }
+    footer a { color: #7b1e3a; font-weight: 600; text-decoration: none; margin: 0 6px; }
   </style>
 </head>
 <body>
   <header>
     <h1>Kanmani Textiles</h1>
-    <p>Sarees • Nighties • Tops | Madurai</p>
+    <p>Sarees · Nighties · Tops · Shirts · Gents Wear · Girls Wear | Madurai</p>
+    <div class="social-bar">
+      <a class="social-btn insta-btn" href="https://www.instagram.com/kanmani_textiles/" target="_blank" rel="noopener noreferrer">
+        Instagram (@kanmani_textiles)
+      </a>
+      <a class="social-btn wa-btn" href="https://wa.me/919092531833" target="_blank" rel="noopener noreferrer">
+        WhatsApp Store
+      </a>
+    </div>
   </header>
 
-  <nav class="tabs">
-    <button class="tab-btn active" data-tab="catalog">Catalog</button>
-    <button class="tab-btn" data-tab="stamp">Stamp Card</button>
-    <button class="tab-btn" data-tab="scratch">Scratch Card</button>
-  </nav>
+  <div class="tabs">
+    <div class="tab active" data-tab="catalog" onclick="switchTab('catalog')">Catalog</div>
+    <div class="tab" data-tab="stamp" onclick="switchTab('stamp')">Stamp Card</div>
+    <div class="tab" data-tab="scratch" onclick="switchTab('scratch')">Scratch Card</div>
+  </div>
 
-  <main class="container">
-    <section id="catalog" class="panel active">
-      <div class="grid" id="productGrid"></div>
-    </section>
-
-    <section id="stamp" class="panel">
-      <div class="card">
-        <h2 id="stampCount">0 of 5 Stamps</h2>
-        <p class="small-muted">Collect 5 stamps to unlock your free gift!</p>
-        <div class="stamps" id="stampCircles"></div>
-        <div class="status-box" id="approvalStatus">Checking approval status...</div>
-        <button class="btn btn-primary" id="requestStampBtn">Request Stamp from Shop</button>
-        <button class="btn btn-secondary" id="openAdminBtn">Staff Approval Panel (PIN)</button>
-        <p class="small-muted">Customer ID: <strong id="customerIdLabel"></strong></p>
-
-        <div id="adminPanel" style="display:none; margin-top:16px; border-top:1px solid var(--border); padding-top:14px;">
-          <h3>Pending Stamp Requests (Staff)</h3>
-          <div id="pendingList"></div>
-          <button class="btn btn-secondary" id="resetCustomerBtn">Reset Current Customer Card</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="scratch" class="panel">
-      <div class="card">
-        <h2>Scratch &amp; Win Gift!</h2>
-        <p class="small-muted">Use your finger to scratch the silver box below</p>
-        <div class="scratch-wrap">
-          <div class="scratch-prize">
-            <div style="font-size:1.6rem;">🎁</div>
-            <h3>Gift from Kanmani Textiles!</h3>
-            <p class="small-muted">Show this screen at counter to claim your gift</p>
+  <div class="container">
+    <!-- CATALOG -->
+    <section id="tab-catalog">
+      <div class="grid">
+        <div class="card">
+          <div class="thumb">Soft Cotton Saree</div>
+          <div class="card-body">
+            <div class="title">Soft Cotton Saree</div>
+            <div class="price">₹250</div>
+            <button class="btn btn-wa" onclick="orderWA('Soft Cotton Saree (₹250)')">Order on WhatsApp</button>
           </div>
-          <canvas id="scratchCanvas"></canvas>
         </div>
-        <button class="btn btn-primary" id="resetScratchBtn">New Scratch Card (Staff)</button>
+        <div class="card">
+          <div class="thumb">Daily Wear Nighty</div>
+          <div class="card-body">
+            <div class="title">Daily Wear Nighty</div>
+            <div class="price">₹170</div>
+            <button class="btn btn-wa" onclick="orderWA('Daily Wear Nighty (₹170)')">Order on WhatsApp</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb">Trendy Kurti Top</div>
+          <div class="card-body">
+            <div class="title">Trendy Kurti Top</div>
+            <div class="price">₹200</div>
+            <button class="btn btn-wa" onclick="orderWA('Trendy Kurti Top (₹200)')">Order on WhatsApp</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb">Shirts</div>
+          <div class="card-body">
+            <div class="title">Shirts</div>
+            <div class="price">₹350</div>
+            <button class="btn btn-wa" onclick="orderWA('Shirts (₹350)')">Order on WhatsApp</button>
+          </div>
+        </div>
       </div>
     </section>
-  </main>
+
+    <!-- STAMP CARD -->
+    <section id="tab-stamp" class="hidden">
+      <div class="panel">
+        <h3>Loyalty Stamp Card (5 Stamps = Gift)</h3>
+        <p style="font-size:13px;color:#666;margin-top:4px;">Scan shop QR, request stamp, and wait for staff approval.</p>
+        <div class="stamps" id="stampGrid"></div>
+        <div class="status-box" id="stampStatus">Stamps: 0 / 5</div>
+        <button class="btn btn-primary" onclick="requestStamp()">Request Stamp from Shop</button>
+
+        <hr style="margin:18px 0;border:none;border-top:1px solid #eee;" />
+        <h4>Staff Approval Panel (PIN)</h4>
+        <div id="pinBox">
+          <input type="password" id="staffPin" maxlength="4" placeholder="Enter 4-digit PIN" />
+          <button class="btn btn-outline" style="margin-top:8px;" onclick="unlockStaff()">Unlock Staff Panel</button>
+        </div>
+        <div id="staffPanel" class="hidden">
+          <p style="font-size:13px;color:#16a34a;margin-top:6px;font-weight:600;">Staff Panel Unlocked</p>
+          <div id="pendingList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCRATCH CARD -->
+    <section id="tab-scratch" class="hidden">
+      <div class="panel" style="text-align:center;">
+        <h3>Reward Scratch Card</h3>
+        <p id="scratchHint" style="font-size:13px;color:#666;margin-top:6px;">Complete 5 stamps to unlock your scratch gift.</p>
+        <div class="scratch-wrap" id="scratchWrap">
+          <div class="prize" id="prizeText">₹100 OFF<br /><span style="font-size:13px;font-weight:600;">Kanmani Textiles Madurai</span></div>
+          <canvas id="scratchCanvas" width="340" height="170"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <a href="https://www.instagram.com/kanmani_textiles/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    ·
+    <a href="https://wa.me/919092531833" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </footer>
 
   <script>
     const DB_URL = "https://kanmani-textiles-default-rtdb.firebaseio.com";
-    const WHATSAPP_NUMBER = "919092531833";
     const STAFF_PIN = "6346";
     const TOTAL_STAMPS = 5;
 
-    const PRODUCTS = [
-      { name: "Soft Cotton Saree", price: "₹650" },
-      { name: "Daily Wear Nighty", price: "₹350" },
-      { name: "Trendy Kurti Top", price: "₹450" },
-      { name: "Silk Blend Saree", price: "₹1,250" }
-    ];
-
-    function activateTab(tabName) {
-      if (!["catalog", "stamp", "scratch"].includes(tabName)) return;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
-      const targetPanel = document.getElementById(tabName);
-      if (targetBtn && targetPanel) {
-        targetBtn.classList.add("active");
-        targetPanel.classList.add("active");
-        if (tabName === "scratch") initScratch();
-      }
-    }
-
-    // Tabs
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => activateTab(btn.dataset.tab));
-    });
-
-    // Open tab from QR URL (?tab=stamp or #stamp)
-    const params = new URLSearchParams(window.location.search);
-    const initialTab = params.get("tab") || window.location.hash.replace("#", "");
-    if (initialTab) activateTab(initialTab);
-
-    // Catalog
-    const grid = document.getElementById("productGrid");
-    PRODUCTS.forEach(p => {
-      const msg = encodeURIComponent(`Hi Kanmani Textiles, I would like to order: ${p.name} (${p.price})`);
-      const el = document.createElement("div");
-      el.className = "product";
-      el.innerHTML = `
-        <div class="thumb">${p.name}</div>
-        <div class="p-body">
-          <div class="p-title">${p.name}</div>
-          <div class="p-price">${p.price}</div>
-          <a class="wa-btn" target="_blank" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}">Order on WhatsApp</a>
-        </div>
-      `;
-      grid.appendChild(el);
-    });
-
-    // Customer ID & Local Stamps
-    let customerId = localStorage.getItem("kt_customer_id");
+    let customerId = localStorage.getItem("kt_cust_id");
     if (!customerId) {
-      customerId = "KT-" + Math.floor(1000 + Math.random() * 9000);
-      localStorage.setItem("kt_customer_id", customerId);
+      customerId = "cust_" + Math.random().toString(36).slice(2, 9);
+      localStorage.setItem("kt_cust_id", customerId);
     }
-    document.getElementById("customerIdLabel").textContent = customerId;
 
-    let localStamps = Number(localStorage.getItem("kt_stamps") || "0");
-    let currentRequestId = localStorage.getItem("kt_req_id") || "";
-    let adminUnlocked = false;
+    let stamps = Number(localStorage.getItem("kt_stamps") || "0");
+    let activeReqId = localStorage.getItem("kt_req_id") || "";
+    let staffUnlocked = false;
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el.dataset.tab === tab));
+      ["catalog", "stamp", "scratch"].forEach(name => {
+        document.getElementById("tab-" + name).classList.toggle("hidden", name !== tab);
+      });
+      if (tab === "scratch") updateScratchLock();
+    }
+
+    function orderWA(item) {
+      const msg = encodeURIComponent(`Hi Kanmani Textiles, I would like to order: ${item}`);
+      window.open(`https://wa.me/919092531833?text=${msg}`, "_blank");
+    }
 
     function renderStamps() {
-      document.getElementById("stampCount").textContent = `${localStamps} of ${TOTAL_STAMPS} Stamps`;
-      const wrap = document.getElementById("stampCircles");
-      wrap.innerHTML = "";
+      const grid = document.getElementById("stampGrid");
+      grid.innerHTML = "";
       for (let i = 1; i <= TOTAL_STAMPS; i++) {
-        const d = document.createElement("div");
-        d.className = "stamp" + (i <= localStamps ? " done" : "");
-        d.textContent = i <= localStamps ? "✓" : i;
-        wrap.appendChild(d);
+        const div = document.createElement("div");
+        div.className = "stamp" + (i <= stamps ? " done" : "");
+        div.textContent = i <= stamps ? "✓" : i;
+        grid.appendChild(div);
       }
+      document.getElementById("stampStatus").textContent = `Stamps: ${stamps} / ${TOTAL_STAMPS}`;
+      localStorage.setItem("kt_stamps", String(stamps));
+      updateScratchLock();
     }
 
-    async function sendStampRequest() {
-      const statusEl = document.getElementById("approvalStatus");
-      statusEl.textContent = "Sending request to Kanmani Textiles counter...";
+    async function requestStamp() {
+      if (stamps >= TOTAL_STAMPS) {
+        alert("5 stamps completed! Open Scratch Card tab.");
+        return;
+      }
       const reqId = "req_" + Date.now();
-      const payload = {
-        id: reqId,
-        customerId,
-        status: "pending",
-        createdAt: new Date().toLocaleTimeString()
-      };
-      await fetch(`${DB_URL}/requests/${reqId}.json`, {
+      activeReqId = reqId;
+      localStorage.setItem("kt_req_id", reqId);
+      const payload = { id: reqId, customerId, status: "pending", createdAt: Date.now() };
+      await fetch(`${DB_URL}/stampRequests/${reqId}.json`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
-      currentRequestId = reqId;
-      localStorage.setItem("kt_req_id", reqId);
-      statusEl.textContent = `Request sent (${customerId}). Waiting for shop approval...`;
-      if (adminUnlocked) loadPendingRequests();
+      document.getElementById("stampStatus").textContent = "Pending staff approval...";
     }
 
-    async function pollMyRequest() {
-      const statusEl = document.getElementById("approvalStatus");
-      if (!currentRequestId) {
-        statusEl.textContent = localStamps >= TOTAL_STAMPS
-          ? "🎉 5 Stamps completed! Claim your free gift at counter."
-          : `Tap "Request Stamp from Shop" for ${customerId}.`;
+    function unlockStaff() {
+      const pin = document.getElementById("staffPin").value.trim();
+      if (pin !== STAFF_PIN) {
+        alert("Invalid PIN");
         return;
       }
-      try {
-        const res = await fetch(`${DB_URL}/requests/${currentRequestId}.json`);
-        const data = await res.json();
-        if (!data) return;
-        if (data.status === "pending") {
-          statusEl.textContent = `⏳ Waiting for shop approval (${customerId})...`;
-        } else if (data.status === "approved") {
-          localStamps = Math.min(TOTAL_STAMPS, localStamps + 1);
-          localStorage.setItem("kt_stamps", String(localStamps));
-          await fetch(`${DB_URL}/requests/${currentRequestId}.json`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ status: "claimed" })
-          });
-          currentRequestId = "";
-          localStorage.removeItem("kt_req_id");
-          renderStamps();
-          statusEl.textContent = "✅ Approved! 1 stamp ticked automatically.";
-        } else if (data.status === "rejected") {
-          statusEl.textContent = "❌ Request declined by counter. Ask staff.";
-          currentRequestId = "";
-          localStorage.removeItem("kt_req_id");
-        }
-      } catch (e) {
-        statusEl.textContent = "Offline / checking connection...";
-      }
+      staffUnlocked = true;
+      document.getElementById("pinBox").classList.add("hidden");
+      document.getElementById("staffPanel").classList.remove("hidden");
+      pollRequests();
     }
 
-    async function loadPendingRequests() {
-      const listEl = document.getElementById("pendingList");
-      listEl.innerHTML = "<p class='small-muted'>Loading...</p>";
-      const res = await fetch(`${DB_URL}/requests.json`);
-      const data = await res.json();
-      const items = Object.values(data || {}).filter(r => r && r.status === "pending");
-      if (!items.length) {
-        listEl.innerHTML = "<p class='small-muted'>No pending requests right now.</p>";
-        return;
-      }
-      listEl.innerHTML = "";
-      items.forEach(item => {
-        const div = document.createElement("div");
-        div.className = "req-item";
-        div.innerHTML = `
-          <div><strong>${item.customerId}</strong> <span class="small-muted">(${item.createdAt || ""})</span></div>
-          <div class="req-actions">
-            <button class="btn btn-primary" onclick="decideRequest('${item.id}', 'approved')">Accept ✓</button>
-            <button class="btn btn-secondary" onclick="decideRequest('${item.id}', 'rejected')">Reject</button>
-          </div>
-        `;
-        listEl.appendChild(div);
-      });
-    }
-
-    window.decideRequest = async function(id, status) {
-      await fetch(`${DB_URL}/requests/${id}.json`, {
+    async function decideRequest(reqId, status) {
+      await fetch(`${DB_URL}/stampRequests/${reqId}.json`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status })
+        body: JSON.stringify({ status, decidedAt: Date.now() })
       });
-      loadPendingRequests();
-      pollMyRequest();
-    };
+      pollRequests();
+    }
 
-    document.getElementById("requestStampBtn").addEventListener("click", sendStampRequest);
-    document.getElementById("openAdminBtn").addEventListener("click", () => {
-      const pin = prompt("Enter Shop Staff PIN:");
-      if (pin !== STAFF_PIN) {
-        alert("Wrong PIN");
-        return;
-      }
-      adminUnlocked = true;
-      document.getElementById("adminPanel").style.display = "block";
-      loadPendingRequests();
-    });
-    document.getElementById("resetCustomerBtn").addEventListener("click", () => {
-      const pin = prompt("Enter Shop Staff PIN to reset:");
-      if (pin !== STAFF_PIN) return alert("Wrong PIN");
-      localStamps = 0;
-      localStorage.setItem("kt_stamps", "0");
-      renderStamps();
-      pollMyRequest();
-    });
+    async function pollRequests() {
+      try {
+        const res = await fetch(`${DB_URL}/stampRequests.json`);
+        const data = await res.json();
+        const entries = data ? Object.values(data) : [];
 
-    // Scratch Card
+        if (activeReqId) {
+          const mine = entries.find(r => r.id === activeReqId);
+          if (mine && mine.status === "accepted") {
+            stamps = Math.min(TOTAL_STAMPS, stamps + 1);
+            activeReqId = "";
+            localStorage.removeItem("kt_req_id");
+            renderStamps();
+          } else if (mine && mine.status === "rejected") {
+            activeReqId = "";
+            localStorage.removeItem("kt_req_id");
+            document.getElementById("stampStatus").textContent = `Request declined. Stamps: ${stamps} / ${TOTAL_STAMPS}`;
+          }
+        }
+
+        if (staffUnlocked) {
+          const pending = entries.filter(r => r.status === "pending");
+          const list = document.getElementById("pendingList");
+          list.innerHTML = pending.length ? "" : "<p style='font-size:13px;color:#777;margin-top:8px;'>No pending requests.</p>";
+          pending.forEach(r => {
+            const row = document.createElement("div");
+            row.className = "req-item";
+            row.innerHTML = `
+              <span style="font-size:13px;"><b>${r.customerId}</b></span>
+              <div class="req-actions">
+                <button class="small-btn accept" onclick="decideRequest('${r.id}','accepted')">Accept ✓</button>
+                <button class="small-btn reject" onclick="decideRequest('${r.id}','rejected')">Decline</button>
+              </div>`;
+            list.appendChild(row);
+          });
+        }
+      } catch (_) {}
+    }
+
+    function updateScratchLock() {
+      const unlocked = stamps >= TOTAL_STAMPS;
+      document.getElementById("scratchHint").textContent = unlocked
+        ? "Unlocked! Scratch the card below to reveal your reward."
+        : `Complete ${TOTAL_STAMPS - stamps} more stamp(s) to unlock.`;
+      const canvas = document.getElementById("scratchCanvas");
+      canvas.style.pointerEvents = unlocked ? "auto" : "none";
+      canvas.style.opacity = unlocked ? "1" : "0.45";
+    }
+
     function initScratch() {
       const canvas = document.getElementById("scratchCanvas");
       const ctx = canvas.getContext("2d");
-      canvas.width = canvas.offsetWidth || 320;
-      canvas.height = canvas.offsetHeight || 170;
-      ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "#c7ccd1";
+      ctx.fillStyle = "#7b1e3a";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#4b5563";
-      ctx.font = "bold 16px system-ui";
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 18px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("Scratch Here", canvas.width / 2, canvas.height / 2 + 6);
+      ctx.fillText("SCRATCH HERE", canvas.width / 2, canvas.height / 2 + 6);
 
       let drawing = false;
-      function scratchAt(clientX, clientY) {
+      const scratchAt = (e) => {
+        if (!drawing || stamps < TOTAL_STAMPS) return;
         const rect = canvas.getBoundingClientRect();
-        const x = clientX - rect.left;
-        const y = clientY - rect.top;
+        const pt = e.touches ? e.touches[0] : e;
+        const x = ((pt.clientX - rect.left) / rect.width) * canvas.width;
+        const y = ((pt.clientY - rect.top) / rect.height) * canvas.height;
         ctx.globalCompositeOperation = "destination-out";
         ctx.beginPath();
         ctx.arc(x, y, 22, 0, Math.PI * 2);
         ctx.fill();
-      }
-      canvas.onpointerdown = e => { drawing = true; scratchAt(e.clientX, e.clientY); };
-      canvas.onpointermove = e => { if (drawing) scratchAt(e.clientX, e.clientY); };
-      window.addEventListener("pointerup", () => { drawing = false; });
-    }
-    document.getElementById("resetScratchBtn").addEventListener("click", () => {
-      const pin = prompt("Enter Shop Staff PIN:");
-      if (pin !== STAFF_PIN) return alert("Wrong PIN");
-      initScratch();
-    });
+      };
 
-    // Auto-check on load for QR-scan Stamp Card flow
+      canvas.addEventListener("mousedown", () => drawing = true);
+      window.addEventListener("mouseup", () => drawing = false);
+      canvas.addEventListener("mousemove", scratchAt);
+      canvas.addEventListener("touchstart", () => drawing = true, { passive: true });
+      window.addEventListener("touchend", () => drawing = false);
+      canvas.addEventListener("touchmove", scratchAt, { passive: true });
+    }
+
+    const params = new URLSearchParams(location.search);
+    const initialTab = params.get("tab");
     renderStamps();
-    pollMyRequest();
-    setInterval(() => {
-      pollMyRequest();
-      if (adminUnlocked) loadPendingRequests();
-    }, 3000);
+    initScratch();
+    if (["catalog", "stamp", "scratch"].includes(initialTab)) switchTab(initialTab);
+    pollRequests();
+    setInterval(pollRequests, 3000);
   </script>
 </body>
 </html>
