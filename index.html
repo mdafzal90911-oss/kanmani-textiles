@@ -11,16 +11,12 @@
     header h1 { font-size: 22px; letter-spacing: 0.4px; }
     header p { font-size: 13px; opacity: 0.92; margin-top: 4px; line-height: 1.45; }
     .social-bar { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
-    .social-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 14px; border-radius: 999px; text-decoration: none;
-      font-size: 13px; font-weight: 600; color: #fff;
-    }
+    .social-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 600; color: #fff; }
     .insta-btn { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
     .wa-btn { background: #16a34a; }
 
     .tabs { display: flex; background: #fff; border-bottom: 1px solid #e5d5dc; position: sticky; top: 0; z-index: 10; }
-    .tab { flex: 1; text-align: center; padding: 13px 8px; font-weight: 600; font-size: 14px; color: #555; cursor: pointer; border-bottom: 3px solid transparent; }
+    .tab { flex: 1; text-align: center; padding: 13px 8px; font-weight: 600; font-size: 14px; color: #555; cursor: pointer; border-bottom: 3px solid transparent; background: none; border-top: none; border-left: none; border-right: none; }
     .tab.active { color: #7b1e3a; border-bottom-color: #7b1e3a; }
 
     .container { max-width: 760px; margin: 16px auto; padding: 0 14px; }
@@ -37,11 +33,7 @@
 
     .panel { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
     .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 16px 0; }
-    .stamp {
-      aspect-ratio: 1; border-radius: 12px; border: 2px dashed #c8a2b2;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px; font-weight: 700; color: #7b1e3a; background: #fdf4f7;
-    }
+    .stamp { aspect-ratio: 1; border-radius: 12px; border: 2px dashed #c8a2b2; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #7b1e3a; background: #fdf4f7; }
     .stamp.done { border-style: solid; background: #7b1e3a; color: #fff; }
     .status-box { background: #fff8e7; border: 1px solid #f3d28b; border-radius: 10px; padding: 12px; margin: 12px 0; font-size: 14px; }
     .req-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1px solid #eee; border-radius: 10px; margin-top: 8px; gap: 8px; flex-wrap: wrap; }
@@ -52,11 +44,7 @@
     .reset { background: #2563eb; color: #fff; }
 
     .scratch-wrap { position: relative; width: 100%; max-width: 340px; height: 170px; margin: 16px auto; border-radius: 14px; overflow: hidden; border: 2px solid #7b1e3a; background: #7b1e3a; }
-    .prize {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: #fff7ed; color: #7b1e3a; font-weight: 800; font-size: 21px; text-align: center; padding: 12px;
-    }
+    .prize { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff7ed; color: #7b1e3a; font-weight: 800; font-size: 21px; text-align: center; padding: 12px; }
     canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
     .hidden { display: none; }
     input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; margin-top: 8px; font-size: 15px; }
@@ -69,19 +57,15 @@
     <h1>Kanmani Textiles</h1>
     <p>Sarees · Nighties · Tops · Shirts · Gents Wear · Girls Wear | Madurai</p>
     <div class="social-bar">
-      <a class="social-btn insta-btn" href="https://www.instagram.com/kanmani_textiles/" target="_blank" rel="noopener noreferrer">
-        Instagram (@kanmani_textiles)
-      </a>
-      <a class="social-btn wa-btn" href="https://wa.me/919092531833" target="_blank" rel="noopener noreferrer">
-        WhatsApp Store
-      </a>
+      <a class="social-btn insta-btn" href="https://www.instagram.com/kanmani_textiles/" target="_blank" rel="noopener noreferrer">Instagram (@kanmani_textiles)</a>
+      <a class="social-btn wa-btn" href="https://wa.me/919092531833" target="_blank" rel="noopener noreferrer">WhatsApp Store</a>
     </div>
   </header>
 
   <div class="tabs">
-    <div class="tab active" data-tab="catalog" onclick="switchTab('catalog')">Catalog</div>
-    <div class="tab" data-tab="stamp" onclick="switchTab('stamp')">Stamp Card</div>
-    <div class="tab" data-tab="scratch" onclick="switchTab('scratch')">Scratch Card</div>
+    <button type="button" class="tab active" data-tab="catalog" onclick="switchTab('catalog')">Catalog</button>
+    <button type="button" class="tab" data-tab="stamp" onclick="switchTab('stamp')">Stamp Card</button>
+    <button type="button" class="tab" data-tab="scratch" onclick="switchTab('scratch')">Scratch Card</button>
   </div>
 
   <div class="container">
@@ -92,7 +76,7 @@
           <div class="card-body">
             <div class="title">Soft Cotton Saree</div>
             <div class="price">₹250</div>
-            <button class="btn btn-wa" onclick="orderWA('Soft Cotton Saree (₹250)')">Order on WhatsApp</button>
+            <button type="button" class="btn btn-wa" onclick="orderWA('Soft Cotton Saree (₹250)')">Order on WhatsApp</button>
           </div>
         </div>
         <div class="card">
@@ -100,7 +84,7 @@
           <div class="card-body">
             <div class="title">Daily Wear Nighty</div>
             <div class="price">₹170</div>
-            <button class="btn btn-wa" onclick="orderWA('Daily Wear Nighty (₹170)')">Order on WhatsApp</button>
+            <button type="button" class="btn btn-wa" onclick="orderWA('Daily Wear Nighty (₹170)')">Order on WhatsApp</button>
           </div>
         </div>
         <div class="card">
@@ -108,7 +92,7 @@
           <div class="card-body">
             <div class="title">Trendy Kurti Top</div>
             <div class="price">₹200</div>
-            <button class="btn btn-wa" onclick="orderWA('Trendy Kurti Top (₹200)')">Order on WhatsApp</button>
+            <button type="button" class="btn btn-wa" onclick="orderWA('Trendy Kurti Top (₹200)')">Order on WhatsApp</button>
           </div>
         </div>
         <div class="card">
@@ -116,7 +100,7 @@
           <div class="card-body">
             <div class="title">Shirts</div>
             <div class="price">₹350</div>
-            <button class="btn btn-wa" onclick="orderWA('Shirts (₹350)')">Order on WhatsApp</button>
+            <button type="button" class="btn btn-wa" onclick="orderWA('Shirts (₹350)')">Order on WhatsApp</button>
           </div>
         </div>
       </div>
@@ -128,13 +112,13 @@
         <p style="font-size:13px;color:#666;margin-top:4px;">Scan shop QR, request stamp, and wait for staff approval.</p>
         <div class="stamps" id="stampGrid"></div>
         <div class="status-box" id="stampStatus">Stamps: 0 / 5</div>
-        <button class="btn btn-primary" onclick="requestStamp()">Request Stamp from Shop</button>
+        <button type="button" class="btn btn-primary" onclick="requestStamp()">Request Stamp from Shop</button>
 
         <hr style="margin:18px 0;border:none;border-top:1px solid #eee;" />
         <h4>Staff Approval Panel (PIN)</h4>
         <div id="pinBox">
           <input type="password" id="staffPin" maxlength="4" placeholder="Enter 4-digit PIN" />
-          <button class="btn btn-outline" style="margin-top:8px;" onclick="unlockStaff()">Unlock Staff Panel</button>
+          <button type="button" class="btn btn-outline" style="margin-top:8px;" onclick="unlockStaff()">Unlock Staff Panel</button>
         </div>
         <div id="staffPanel" class="hidden">
           <p style="font-size:13px;color:#16a34a;margin-top:6px;font-weight:600;">Staff Panel Unlocked</p>
@@ -157,7 +141,7 @@
         </div>
         <div id="claimArea" class="hidden" style="margin-top:12px;">
           <p style="font-size:13px;color:#16a34a;font-weight:600;margin-bottom:8px;">Show this screen to staff to collect your gift!</p>
-          <button class="btn btn-outline" onclick="requestReset()">Gift Claimed? Request Card Reset (0/5)</button>
+          <button type="button" class="btn btn-outline" onclick="requestReset()">Gift Claimed? Request Card Reset (0/5)</button>
         </div>
       </div>
     </section>
@@ -181,32 +165,38 @@
     }
 
     let stamps = Number(localStorage.getItem("kt_stamps") || "0");
+    if (!Number.isFinite(stamps) || stamps < 0) stamps = 0;
     let activeReqId = localStorage.getItem("kt_req_id") || "";
     let staffUnlocked = false;
 
     function switchTab(tab) {
-      document.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el.dataset.tab === tab));
-      ["catalog", "stamp", "scratch"].forEach(name => {
-        document.getElementById("tab-" + name).classList.toggle("hidden", name !== tab);
+      const valid = ["catalog", "stamp", "scratch"].includes(tab) ? tab : "catalog";
+      document.querySelectorAll(".tab").forEach(function (el) {
+        el.classList.toggle("active", el.getAttribute("data-tab") === valid);
       });
-      if (tab === "scratch") updateScratchLock();
+      ["catalog", "stamp", "scratch"].forEach(function (name) {
+        const sec = document.getElementById("tab-" + name);
+        if (sec) sec.classList.toggle("hidden", name !== valid);
+      });
+      if (valid === "scratch") updateScratchLock();
     }
 
     function orderWA(item) {
-      const msg = encodeURIComponent(`Hi Kanmani Textiles, I would like to order: ${item}`);
-      window.open(`https://wa.me/919092531833?text=${msg}`, "_blank");
+      const msg = encodeURIComponent("Hi Kanmani Textiles, I would like to order: " + item);
+      window.open("https://wa.me/919092531833?text=" + msg, "_blank");
     }
 
     function renderStamps() {
       const grid = document.getElementById("stampGrid");
+      if (!grid) return;
       grid.innerHTML = "";
       for (let i = 1; i <= TOTAL_STAMPS; i++) {
         const div = document.createElement("div");
         div.className = "stamp" + (i <= stamps ? " done" : "");
-        div.textContent = i <= stamps ? "✓" : i;
+        div.textContent = i <= stamps ? "✓" : String(i);
         grid.appendChild(div);
       }
-      document.getElementById("stampStatus").textContent = `Stamps: ${stamps} / ${TOTAL_STAMPS}`;
+      document.getElementById("stampStatus").textContent = "Stamps: " + stamps + " / " + TOTAL_STAMPS;
       localStorage.setItem("kt_stamps", String(stamps));
       updateScratchLock();
     }
@@ -219,26 +209,34 @@
       const reqId = "req_" + Date.now();
       activeReqId = reqId;
       localStorage.setItem("kt_req_id", reqId);
-      const payload = { id: reqId, customerId, type: "stamp", status: "pending", createdAt: Date.now() };
-      await fetch(`${DB_URL}/stampRequests/${reqId}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      document.getElementById("stampStatus").textContent = "Pending staff approval...";
+      const payload = { id: reqId, customerId: customerId, type: "stamp", status: "pending", createdAt: Date.now() };
+      try {
+        await fetch(DB_URL + "/stampRequests/" + reqId + ".json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        document.getElementById("stampStatus").textContent = "Pending staff approval...";
+      } catch (e) {
+        alert("Network error. Please try again.");
+      }
     }
 
     async function requestReset() {
       const reqId = "rst_" + Date.now();
       activeReqId = reqId;
       localStorage.setItem("kt_req_id", reqId);
-      const payload = { id: reqId, customerId, type: "reset", status: "pending", createdAt: Date.now() };
-      await fetch(`${DB_URL}/stampRequests/${reqId}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      alert("Reset request sent! Ask staff to approve in Staff Panel.");
+      const payload = { id: reqId, customerId: customerId, type: "reset", status: "pending", createdAt: Date.now() };
+      try {
+        await fetch(DB_URL + "/stampRequests/" + reqId + ".json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        alert("Reset request sent! Ask staff to approve in Staff Panel.");
+      } catch (e) {
+        alert("Network error. Please try again.");
+      }
     }
 
     function unlockStaff() {
@@ -254,22 +252,24 @@
     }
 
     async function decideRequest(reqId, status) {
-      await fetch(`${DB_URL}/stampRequests/${reqId}.json`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status, decidedAt: Date.now() })
-      });
-      pollRequests();
+      try {
+        await fetch(DB_URL + "/stampRequests/" + reqId + ".json", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: status, decidedAt: Date.now() })
+        });
+        pollRequests();
+      } catch (e) {}
     }
 
     async function pollRequests() {
       try {
-        const res = await fetch(`${DB_URL}/stampRequests.json`);
+        const res = await fetch(DB_URL + "/stampRequests.json");
         const data = await res.json();
         const entries = data ? Object.values(data) : [];
 
         if (activeReqId) {
-          const mine = entries.find(r => r.id === activeReqId);
+          const mine = entries.find(function (r) { return r.id === activeReqId; });
           if (mine && mine.status === "accepted") {
             if (mine.type === "reset") {
               stamps = 0;
@@ -284,39 +284,38 @@
           } else if (mine && mine.status === "rejected") {
             activeReqId = "";
             localStorage.removeItem("kt_req_id");
-            document.getElementById("stampStatus").textContent = `Request declined. Stamps: ${stamps} / ${TOTAL_STAMPS}`;
+            document.getElementById("stampStatus").textContent = "Request declined. Stamps: " + stamps + " / " + TOTAL_STAMPS;
           }
         }
 
         if (staffUnlocked) {
-          const pending = entries.filter(r => r.status === "pending");
+          const pending = entries.filter(function (r) { return r.status === "pending"; });
           const list = document.getElementById("pendingList");
           list.innerHTML = pending.length ? "" : "<p style='font-size:13px;color:#777;margin-top:8px;'>No pending requests.</p>";
-          pending.forEach(r => {
+          pending.forEach(function (r) {
             const isReset = r.type === "reset";
             const row = document.createElement("div");
             row.className = "req-item";
-            row.innerHTML = `
-              <span style="font-size:13px;"><b>${r.customerId}</b> <small>(${isReset ? "Reset 0/5" : "Add Stamp"})</small></span>
-              <div class="req-actions">
-                <button class="small-btn ${isReset ? 'reset' : 'accept'}" onclick="decideRequest('${r.id}','accepted')">${isReset ? 'Reset ✓' : 'Accept ✓'}</button>
-                <button class="small-btn reject" onclick="decideRequest('${r.id}','rejected')">Decline</button>
-              </div>`;
+            row.innerHTML =
+              "<span style='font-size:13px;'><b>" + r.customerId + "</b> <small>(" + (isReset ? "Reset 0/5" : "Add Stamp") + ")</small></span>" +
+              "<div class='req-actions'>" +
+                "<button type='button' class='small-btn " + (isReset ? "reset" : "accept") + "' onclick=\"decideRequest('" + r.id + "','accepted')\">" + (isReset ? "Reset ✓" : "Accept ✓") + "</button>" +
+                "<button type='button' class='small-btn reject' onclick=\"decideRequest('" + r.id + "','rejected')\">Decline</button>" +
+              "</div>";
             list.appendChild(row);
           });
         }
-      } catch (_) {}
+      } catch (e) {}
     }
 
     function updateScratchLock() {
       const unlocked = stamps >= TOTAL_STAMPS;
       document.getElementById("scratchHint").textContent = unlocked
         ? "Unlocked! Scratch the card below to reveal your Gift Coupon."
-        : `Complete ${TOTAL_STAMPS - stamps} more stamp(s) to unlock.`;
+        : "Complete " + (TOTAL_STAMPS - stamps) + " more stamp(s) to unlock.";
       const canvas = document.getElementById("scratchCanvas");
       const prize = document.getElementById("prizeText");
       const claimArea = document.getElementById("claimArea");
-
       canvas.style.pointerEvents = unlocked ? "auto" : "none";
       canvas.style.opacity = "1";
       prize.classList.toggle("hidden", !unlocked);
@@ -325,6 +324,7 @@
 
     function initScratch() {
       const canvas = document.getElementById("scratchCanvas");
+      if (!canvas) return;
       const ctx = canvas.getContext("2d");
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = "#7b1e3a";
@@ -335,7 +335,7 @@
       ctx.fillText("SCRATCH HERE", canvas.width / 2, canvas.height / 2 + 6);
 
       let drawing = false;
-      const scratchAt = (e) => {
+      function scratchAt(e) {
         if (!drawing || stamps < TOTAL_STAMPS) return;
         const rect = canvas.getBoundingClientRect();
         const pt = e.touches ? e.touches[0] : e;
@@ -345,21 +345,18 @@
         ctx.beginPath();
         ctx.arc(x, y, 22, 0, Math.PI * 2);
         ctx.fill();
-      };
+      }
 
-      canvas.onmousedown = () => drawing = true;
-      window.onmouseup = () => drawing = false;
+      canvas.onmousedown = function () { drawing = true; };
+      window.onmouseup = function () { drawing = false; };
       canvas.onmousemove = scratchAt;
-      canvas.ontouchstart = () => drawing = true;
-      window.ontouchend = () => drawing = false;
+      canvas.ontouchstart = function () { drawing = true; };
+      window.ontouchend = function () { drawing = false; };
       canvas.ontouchmove = scratchAt;
     }
 
-    const params = new URLSearchParams(location.search);
-    const initialTab = params.get("tab");
     renderStamps();
     initScratch();
-    if (["catalog", "stamp", "scratch"].includes(initialTab)) switchTab(initialTab);
     pollRequests();
     setInterval(pollRequests, 3000);
   </script>
