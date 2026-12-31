@@ -44,14 +44,19 @@
     }
     .stamp.done { border-style: solid; background: #7b1e3a; color: #fff; }
     .status-box { background: #fff8e7; border: 1px solid #f3d28b; border-radius: 10px; padding: 12px; margin: 12px 0; font-size: 14px; }
-    .req-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1px solid #eee; border-radius: 10px; margin-top: 8px; gap: 8px; }
+    .req-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1px solid #eee; border-radius: 10px; margin-top: 8px; gap: 8px; flex-wrap: wrap; }
     .req-actions { display: flex; gap: 6px; }
     .small-btn { border: none; border-radius: 7px; padding: 7px 11px; font-weight: 600; cursor: pointer; font-size: 13px; }
     .accept { background: #16a34a; color: #fff; }
     .reject { background: #dc2626; color: #fff; }
+    .reset { background: #2563eb; color: #fff; }
 
-    .scratch-wrap { position: relative; width: 100%; max-width: 340px; height: 170px; margin: 16px auto; border-radius: 14px; overflow: hidden; border: 2px solid #7b1e3a; }
-    .prize { position: inset 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff7ed; color: #7b1e3a; font-weight: 800; font-size: 20px; text-align: center; padding: 12px; }
+    .scratch-wrap { position: relative; width: 100%; max-width: 340px; height: 170px; margin: 16px auto; border-radius: 14px; overflow: hidden; border: 2px solid #7b1e3a; background: #7b1e3a; }
+    .prize {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #fff7ed; color: #7b1e3a; font-weight: 800; font-size: 21px; text-align: center; padding: 12px;
+    }
     canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
     .hidden { display: none; }
     input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; margin-top: 8px; font-size: 15px; }
@@ -119,7 +124,7 @@
 
     <section id="tab-stamp" class="hidden">
       <div class="panel">
-        <h3>Loyalty Stamp Card (5 Stamps = Gift)</h3>
+        <h3>Loyalty Stamp Card (5 Stamps = Gift Coupon)</h3>
         <p style="font-size:13px;color:#666;margin-top:4px;">Scan shop QR, request stamp, and wait for staff approval.</p>
         <div class="stamps" id="stampGrid"></div>
         <div class="status-box" id="stampStatus">Stamps: 0 / 5</div>
@@ -133,6 +138,7 @@
         </div>
         <div id="staffPanel" class="hidden">
           <p style="font-size:13px;color:#16a34a;margin-top:6px;font-weight:600;">Staff Panel Unlocked</p>
+          <p style="font-size:12px;color:#666;margin-top:4px;">Customer requests & Gift Coupon resets:</p>
           <div id="pendingList"></div>
         </div>
       </div>
@@ -141,10 +147,17 @@
     <section id="tab-scratch" class="hidden">
       <div class="panel" style="text-align:center;">
         <h3>Reward Scratch Card</h3>
-        <p id="scratchHint" style="font-size:13px;color:#666;margin-top:6px;">Complete 5 stamps to unlock your scratch gift.</p>
+        <p id="scratchHint" style="font-size:13px;color:#666;margin-top:6px;">Complete 5 stamps to unlock your Gift Coupon.</p>
         <div class="scratch-wrap" id="scratchWrap">
-          <div class="prize" id="prizeText">₹100 OFF<br /><span style="font-size:13px;font-weight:600;">Kanmani Textiles Madurai</span></div>
+          <div class="prize hidden" id="prizeText">
+            GIFT COUPON<br />
+            <span style="font-size:13px;font-weight:600;margin-top:4px;">Kanmani Textiles Madurai</span>
+          </div>
           <canvas id="scratchCanvas" width="340" height="170"></canvas>
+        </div>
+        <div id="claimArea" class="hidden" style="margin-top:12px;">
+          <p style="font-size:13px;color:#16a34a;font-weight:600;margin-bottom:8px;">Show this screen to staff to collect your gift!</p>
+          <button class="btn btn-outline" onclick="requestReset()">Gift Claimed? Request Card Reset (0/5)</button>
         </div>
       </div>
     </section>
@@ -200,19 +213,32 @@
 
     async function requestStamp() {
       if (stamps >= TOTAL_STAMPS) {
-        alert("5 stamps completed! Open Scratch Card tab.");
+        alert("5 stamps completed! Open Scratch Card tab to claim your Gift Coupon.");
         return;
       }
       const reqId = "req_" + Date.now();
       activeReqId = reqId;
       localStorage.setItem("kt_req_id", reqId);
-      const payload = { id: reqId, customerId, status: "pending", createdAt: Date.now() };
+      const payload = { id: reqId, customerId, type: "stamp", status: "pending", createdAt: Date.now() };
       await fetch(`${DB_URL}/stampRequests/${reqId}.json`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
       document.getElementById("stampStatus").textContent = "Pending staff approval...";
+    }
+
+    async function requestReset() {
+      const reqId = "rst_" + Date.now();
+      activeReqId = reqId;
+      localStorage.setItem("kt_req_id", reqId);
+      const payload = { id: reqId, customerId, type: "reset", status: "pending", createdAt: Date.now() };
+      await fetch(`${DB_URL}/stampRequests/${reqId}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      alert("Reset request sent! Ask staff to approve in Staff Panel.");
     }
 
     function unlockStaff() {
@@ -245,7 +271,13 @@
         if (activeReqId) {
           const mine = entries.find(r => r.id === activeReqId);
           if (mine && mine.status === "accepted") {
-            stamps = Math.min(TOTAL_STAMPS, stamps + 1);
+            if (mine.type === "reset") {
+              stamps = 0;
+              initScratch();
+              document.getElementById("stampStatus").textContent = "Card reset! Stamps: 0 / 5";
+            } else {
+              stamps = Math.min(TOTAL_STAMPS, stamps + 1);
+            }
             activeReqId = "";
             localStorage.removeItem("kt_req_id");
             renderStamps();
@@ -261,12 +293,13 @@
           const list = document.getElementById("pendingList");
           list.innerHTML = pending.length ? "" : "<p style='font-size:13px;color:#777;margin-top:8px;'>No pending requests.</p>";
           pending.forEach(r => {
+            const isReset = r.type === "reset";
             const row = document.createElement("div");
             row.className = "req-item";
             row.innerHTML = `
-              <span style="font-size:13px;"><b>${r.customerId}</b></span>
+              <span style="font-size:13px;"><b>${r.customerId}</b> <small>(${isReset ? "Reset 0/5" : "Add Stamp"})</small></span>
               <div class="req-actions">
-                <button class="small-btn accept" onclick="decideRequest('${r.id}','accepted')">Accept ✓</button>
+                <button class="small-btn ${isReset ? 'reset' : 'accept'}" onclick="decideRequest('${r.id}','accepted')">${isReset ? 'Reset ✓' : 'Accept ✓'}</button>
                 <button class="small-btn reject" onclick="decideRequest('${r.id}','rejected')">Decline</button>
               </div>`;
             list.appendChild(row);
@@ -278,16 +311,22 @@
     function updateScratchLock() {
       const unlocked = stamps >= TOTAL_STAMPS;
       document.getElementById("scratchHint").textContent = unlocked
-        ? "Unlocked! Scratch the card below to reveal your reward."
+        ? "Unlocked! Scratch the card below to reveal your Gift Coupon."
         : `Complete ${TOTAL_STAMPS - stamps} more stamp(s) to unlock.`;
       const canvas = document.getElementById("scratchCanvas");
+      const prize = document.getElementById("prizeText");
+      const claimArea = document.getElementById("claimArea");
+
       canvas.style.pointerEvents = unlocked ? "auto" : "none";
-      canvas.style.opacity = unlocked ? "1" : "0.45";
+      canvas.style.opacity = "1";
+      prize.classList.toggle("hidden", !unlocked);
+      claimArea.classList.toggle("hidden", !unlocked);
     }
 
     function initScratch() {
       const canvas = document.getElementById("scratchCanvas");
       const ctx = canvas.getContext("2d");
+      ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = "#7b1e3a";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#fff";
@@ -308,12 +347,12 @@
         ctx.fill();
       };
 
-      canvas.addEventListener("mousedown", () => drawing = true);
-      window.addEventListener("mouseup", () => drawing = false);
-      canvas.addEventListener("mousemove", scratchAt);
-      canvas.addEventListener("touchstart", () => drawing = true, { passive: true });
-      window.addEventListener("touchend", () => drawing = false);
-      canvas.addEventListener("touchmove", scratchAt, { passive: true });
+      canvas.onmousedown = () => drawing = true;
+      window.onmouseup = () => drawing = false;
+      canvas.onmousemove = scratchAt;
+      canvas.ontouchstart = () => drawing = true;
+      window.ontouchend = () => drawing = false;
+      canvas.ontouchmove = scratchAt;
     }
 
     const params = new URLSearchParams(location.search);
