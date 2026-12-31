@@ -82,8 +82,9 @@
       aspect-ratio: 1; border-radius: 12px; border: 2px dashed #c8aeb5;
       display: flex; align-items: center; justify-content: center; font-weight: 800;
       font-size: 20px; color: var(--maroon); background: #fdf8f9;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .stamp.filled { border-style: solid; border-color: var(--maroon); background: var(--maroon); color: #fff; }
+    .stamp.filled { border-style: solid; border-color: var(--maroon); background: var(--maroon); color: #fff; transform: scale(1.03); }
     .status-box {
       background: #fbf3d5; border: 1px solid #ead89b; border-radius: 12px;
       padding: 12px 14px; font-weight: 700; color: #4a3510; margin: 12px 0;
@@ -196,7 +197,6 @@
         <div id="stampStatus" class="status-box">Stamps: 0 / 5</div>
 
         <button type="button" class="btn btn-maroon" onclick="requestStamp()">Request Stamp from Shop</button>
-        <p id="reqMsg" style="font-size:13px;color:var(--green);font-weight:700;margin-top:8px;"></p>
 
         <div class="staff-box">
           <h4>Staff Approval Panel (PIN)</h4>
@@ -205,7 +205,6 @@
 
           <div id="staffControls" class="hidden">
             <div id="staffNotifyBox" class="staff-notify">Staff Notifications: Checking...</div>
-            <div id="syncNote" style="font-size:12px;color:var(--muted);margin-top:6px;"></div>
 
             <div class="row">
               <button type="button" class="btn btn-wa" onclick="approveCurrentId()">+ Approve Current ID</button>
@@ -248,7 +247,7 @@
     const DB_URL = "https://kanmani-textiles-default-rtdb.firebaseio.com";
     const STAFF_PIN = "6346";
     let staffUnlocked = false;
-    let firebaseOk = true;
+    let lastRenderedCount = -1;
 
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, m => ({
@@ -273,9 +272,9 @@
     function newCustomerId() {
       const id = generateId();
       localStorage.setItem("kt_cust_id", id);
+      lastRenderedCount = -1;
       document.getElementById("custIdText").textContent = id;
-      document.getElementById("reqMsg").textContent = "";
-      syncCustomerView();
+      syncCustomerView(true);
     }
 
     function switchTab(name) {
@@ -283,7 +282,7 @@
       document.getElementById("tab-catalog").classList.toggle("hidden", name !== "catalog");
       document.getElementById("tab-stamp").classList.toggle("hidden", name !== "stamp");
       document.getElementById("tab-scratch").classList.toggle("hidden", name !== "scratch");
-      if (name === "stamp") { syncCustomerView(); if (staffUnlocked) loadStaffNotifications(); }
+      if (name === "stamp") { syncCustomerView(true); if (staffUnlocked) loadStaffNotifications(); }
       if (name === "scratch") updateScratchGate();
     }
 
@@ -300,50 +299,53 @@
       const safe = Math.max(0, Math.min(5, Number(count) || 0));
       localStorage.setItem("kt_stamp5_" + id, String(safe));
       try {
-        const res = await fetch(`${DB_URL}/stamps5/${encodeURIComponent(id)}.json`, {
+        await fetch(`${DB_URL}/stamps5/${encodeURIComponent(id)}.json`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ count: safe, updatedAt: Date.now() })
         });
-        firebaseOk = res.ok;
-      } catch {
-        firebaseOk = false;
-      }
+      } catch {}
     }
 
-    function renderStamps(count) {
+    function renderStamps(count, force = false) {
+      if (!force && count === lastRenderedCount) return;
+      lastRenderedCount = count;
+
       const grid = document.getElementById("stampGrid");
       grid.innerHTML = "";
       for (let i = 1; i <= 5; i++) {
         const div = document.createElement("div");
         div.className = "stamp" + (i <= count ? " filled" : "");
-        div.textContent = i;
+        div.textContent = i <= count ? "✓" : String(i);
         grid.appendChild(div);
       }
       document.getElementById("stampStatus").textContent =
         count >= 5 ? "Stamps: 5 / 5 — Scratch Card Unlocked!" : `Stamps: ${count} / 5`;
+
+      if (!document.getElementById("tab-scratch").classList.contains("hidden")) {
+        applyScratchGate(count);
+      }
     }
 
-    async function syncCustomerView() {
+    async function syncCustomerView(forceRender = false) {
       const id = getCustomerId();
       document.getElementById("custIdText").textContent = id;
       let count = getStamps(id);
+      renderStamps(count, forceRender);
+
       try {
-        const res = await fetch(`${DB_URL}/stamps5/${encodeURIComponent(id)}.json`);
+        const res = await fetch(`${DB_URL}/stamps5/${encodeURIComponent(id)}.json?t=${Date.now()}`, {
+          cache: "no-store"
+        });
         if (res.ok) {
-          firebaseOk = true;
           const data = await res.json();
           if (data && typeof data.count === "number") {
-            count = data.count;
+            count = Math.max(0, Math.min(5, data.count));
             localStorage.setItem("kt_stamp5_" + id, String(count));
+            renderStamps(count, forceRender);
           }
-        } else {
-          firebaseOk = false;
         }
-      } catch {
-        firebaseOk = false;
-      }
-      renderStamps(count);
+      } catch {}
     }
 
     async function requestStamp() {
@@ -356,22 +358,13 @@
       localReqs.push(payload);
       localStorage.setItem("kt_pending_reqs", JSON.stringify(localReqs));
 
-      let synced = false;
       try {
-        const res = await fetch(`${DB_URL}/stampRequests/${encodeURIComponent(reqId)}.json`, {
+        await fetch(`${DB_URL}/stampRequests/${encodeURIComponent(reqId)}.json`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-        synced = res.ok;
-        firebaseOk = res.ok;
-      } catch {
-        firebaseOk = false;
-      }
-
-      document.getElementById("reqMsg").textContent = synced
-        ? `Request sent for ${custId}! Staff will see it in PIN 6346 panel.`
-        : `Saved locally for ${custId}. Check Firebase rules for cross-device sync.`;
+      } catch {}
 
       if (staffUnlocked) loadStaffNotifications();
     }
@@ -391,14 +384,14 @@
       const id = getCustomerId();
       const next = Math.min(5, getStamps(id) + 1);
       await setStamps(id, next);
-      renderStamps(next);
+      renderStamps(next, true);
       if (staffUnlocked) loadStaffNotifications();
     }
 
     async function resetCurrentId() {
       const id = getCustomerId();
       await setStamps(id, 0);
-      renderStamps(0);
+      renderStamps(0, true);
       if (staffUnlocked) loadStaffNotifications();
     }
 
@@ -406,18 +399,15 @@
       const next = Math.min(5, getStamps(custId) + 1);
       await setStamps(custId, next);
       await removeRequest(reqId);
-      if (getCustomerId() === custId) renderStamps(next);
+      if (getCustomerId() === custId) renderStamps(next, true);
     }
 
     async function removeRequest(reqId) {
       const localReqs = JSON.parse(localStorage.getItem("kt_pending_reqs") || "[]").filter(r => r.id !== reqId);
       localStorage.setItem("kt_pending_reqs", JSON.stringify(localReqs));
       try {
-        const res = await fetch(`${DB_URL}/stampRequests/${encodeURIComponent(reqId)}.json`, { method: "DELETE" });
-        firebaseOk = res.ok;
-      } catch {
-        firebaseOk = false;
-      }
+        await fetch(`${DB_URL}/stampRequests/${encodeURIComponent(reqId)}.json`, { method: "DELETE" });
+      } catch {}
       loadStaffNotifications();
     }
 
@@ -427,19 +417,14 @@
       const localReqs = JSON.parse(localStorage.getItem("kt_pending_reqs") || "[]");
       let remoteReqs = [];
       try {
-        const res = await fetch(`${DB_URL}/stampRequests.json`);
+        const res = await fetch(`${DB_URL}/stampRequests.json?t=${Date.now()}`, { cache: "no-store" });
         if (res.ok) {
-          firebaseOk = true;
           const data = await res.json();
           if (data && typeof data === "object") {
             remoteReqs = Object.values(data);
           }
-        } else {
-          firebaseOk = false;
         }
-      } catch {
-        firebaseOk = false;
-      }
+      } catch {}
 
       const merged = new Map();
       for (const r of [...localReqs, ...remoteReqs]) {
@@ -449,11 +434,6 @@
 
       const notifyBox = document.getElementById("staffNotifyBox");
       const listBox = document.getElementById("pendingList");
-      const noteBox = document.getElementById("syncNote");
-
-      noteBox.textContent = firebaseOk
-        ? "Firebase sync: Connected"
-        : "Firebase sync: Offline/Blocked (showing local device requests)";
 
       if (list.length > 0) {
         notifyBox.textContent = `Staff Notifications: ${list.length} pending stamp request(s)`;
@@ -494,10 +474,7 @@
       }
     }
 
-    let scratchReady = false;
-    async function updateScratchGate() {
-      await syncCustomerView();
-      const count = getStamps(getCustomerId());
+    function applyScratchGate(count) {
       const locked = document.getElementById("scratchLocked");
       const unlocked = document.getElementById("scratchUnlocked");
       if (count >= 5) {
@@ -509,6 +486,12 @@
         locked.classList.remove("hidden");
         document.getElementById("lockSub").textContent = `Complete 5 stamps (${count} / 5) to unlock your gift.`;
       }
+    }
+
+    let scratchReady = false;
+    async function updateScratchGate() {
+      await syncCustomerView();
+      applyScratchGate(getStamps(getCustomerId()));
     }
 
     function initScratch() {
@@ -556,8 +539,17 @@
       document.getElementById("scratchHint").textContent = "Scratch the gold card below to reveal your gift.";
     }
 
-    syncCustomerView();
-    setInterval(() => { if (staffUnlocked) loadStaffNotifications(); }, 6000);
+    syncCustomerView(true);
+    setInterval(() => {
+      syncCustomerView(false);
+      if (staffUnlocked) loadStaffNotifications();
+    }, 2000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        syncCustomerView(false);
+        if (staffUnlocked) loadStaffNotifications();
+      }
+    });
   </script>
 </body>
 </html>
