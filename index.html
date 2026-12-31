@@ -3,53 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanmani Textiles - Catalog, Stamp Card & Scratch Gift</title>
+  <title>Kanmani Textiles | Madurai</title>
   <style>
+    :root {
+      --maroon: #6e152c;
+      --maroon-dark: #4f0d1e;
+      --cream: #fbf7f4;
+      --card: #ffffff;
+      --text: #22181c;
+      --muted: #6c5b61;
+      --green: #1ea84a;
+      --gold: #d4a017;
+      --border: #eadce0;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #fdf8f5; color: #222; padding-bottom: 40px; }
-    header { background: #7b1e3a; color: #fff; padding: 18px 16px; text-align: center; }
-    header h1 { font-size: 22px; letter-spacing: 0.4px; }
-    header p { font-size: 13px; opacity: 0.92; margin-top: 4px; line-height: 1.45; }
-    .social-bar { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
-    .social-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 600; color: #fff; }
-    .insta-btn { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
-    .wa-btn { background: #16a34a; }
+    body { background: var(--cream); color: var(--text); }
+    .hidden { display: none !important; }
 
-    .tabs { display: flex; background: #fff; border-bottom: 1px solid #e5d5dc; position: sticky; top: 0; z-index: 10; }
-    .tab { flex: 1; text-align: center; padding: 13px 8px; font-weight: 600; font-size: 14px; color: #555; cursor: pointer; border-bottom: 3px solid transparent; background: none; border-top: none; border-left: none; border-right: none; }
-    .tab.active { color: #7b1e3a; border-bottom-color: #7b1e3a; }
+    header {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      color: #fff;
+      text-align: center;
+      padding: 26px 16px 22px;
+    }
+    header h1 { font-size: 28px; font-weight: 800; letter-spacing: 0.3px; }
+    header p { font-size: 13px; opacity: 0.92; margin-top: 6px; }
+    .social-bar { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 16px; }
+    .social-btn {
+      display: inline-block; text-decoration: none; color: #fff; font-weight: 700;
+      font-size: 14px; padding: 10px 22px; border-radius: 999px; min-width: 240px;
+    }
+    .insta-btn { background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af); }
+    .wa-btn { background: var(--green); }
 
-    .container { max-width: 760px; margin: 16px auto; padding: 0 14px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    .thumb { height: 130px; background: #efe6ea; display: flex; align-items: center; justify-content: center; color: #7b1e3a; font-weight: 700; text-align: center; padding: 10px; }
-    .card-body { padding: 12px; }
+    .tabs {
+      display: flex; background: #fff; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .tab {
+      flex: 1; border: none; background: transparent; padding: 14px 8px;
+      font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+    .tab.active { color: var(--maroon); border-bottom-color: var(--maroon); }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 18px 14px 44px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.05); display: flex; flex-direction: column;
+    }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .title { font-size: 15px; font-weight: 700; }
-    .price { color: #7b1e3a; font-weight: 700; margin: 4px 0 10px; }
-    .btn { width: 100%; border: none; border-radius: 8px; padding: 10px; font-weight: 600; cursor: pointer; font-size: 14px; }
-    .btn-wa { background: #16a34a; color: #fff; }
-    .btn-primary { background: #7b1e3a; color: #fff; }
-    .btn-outline { background: #fff; color: #7b1e3a; border: 1.5px solid #7b1e3a; }
+    .price { font-size: 16px; font-weight: 800; color: var(--maroon); }
+    .btn {
+      margin-top: auto; border: none; border-radius: 10px; padding: 10px;
+      font-weight: 700; font-size: 13px; cursor: pointer; color: #fff;
+    }
+    .btn-wa { background: var(--green); }
+    .btn-maroon { background: var(--maroon); }
+    .btn-outline { background: #fff; color: var(--maroon); border: 1.5px solid var(--maroon); }
 
-    .panel { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-    .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 16px 0; }
-    .stamp { aspect-ratio: 1; border-radius: 12px; border: 2px dashed #c8a2b2; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #7b1e3a; background: #fdf4f7; }
-    .stamp.done { border-style: solid; background: #7b1e3a; color: #fff; }
-    .status-box { background: #fff8e7; border: 1px solid #f3d28b; border-radius: 10px; padding: 12px; margin: 12px 0; font-size: 14px; }
-    .req-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1px solid #eee; border-radius: 10px; margin-top: 8px; gap: 8px; flex-wrap: wrap; }
-    .req-actions { display: flex; gap: 6px; }
-    .small-btn { border: none; border-radius: 7px; padding: 7px 11px; font-weight: 600; cursor: pointer; font-size: 13px; }
-    .accept { background: #16a34a; color: #fff; }
-    .reject { background: #dc2626; color: #fff; }
-    .reset { background: #2563eb; color: #fff; }
+    .panel {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    .panel h3 { color: var(--maroon); margin-bottom: 8px; }
+    .stamp-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 16px 0;
+    }
+    .stamp {
+      aspect-ratio: 1; border-radius: 12px; border: 2px dashed #c8aeb5;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; color: #8c767d;
+    }
+    .stamp.filled {
+      border-style: solid; border-color: var(--maroon);
+      background: var(--maroon); color: #fff;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    input {
+      flex: 1; min-width: 180px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid #cbb5bc; font-size: 14px;
+    }
 
-    .scratch-wrap { position: relative; width: 100%; max-width: 340px; height: 170px; margin: 16px auto; border-radius: 14px; overflow: hidden; border: 2px solid #7b1e3a; background: #7b1e3a; }
-    .prize { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff7ed; color: #7b1e3a; font-weight: 800; font-size: 21px; text-align: center; padding: 12px; }
-    canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
-    .hidden { display: none; }
-    input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; margin-top: 8px; font-size: 15px; }
-    footer { text-align: center; margin-top: 24px; font-size: 13px; color: #666; }
-    footer a { color: #7b1e3a; font-weight: 600; text-decoration: none; margin: 0 6px; }
+    .scratch-wrap {
+      position: relative; width: 300px; height: 150px; margin: 16px auto;
+      border-radius: 14px; overflow: hidden; border: 2px solid var(--gold);
+    }
+    .prize {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; background: #fff7dc;
+      color: var(--maroon); font-weight: 800; font-size: 20px; text-align: center; padding: 10px;
+    }
+    canvas { position: absolute; inset: 0; touch-action: none; }
+
+    footer { text-align: center; padding: 20px 12px 36px; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--maroon); text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -57,8 +108,8 @@
     <h1>Kanmani Textiles</h1>
     <p>Sarees · Nighties · Tops · Shirts · Gents Wear · Girls Wear | Madurai</p>
     <div class="social-bar">
-      <a class="social-btn insta-btn" href="https://www.instagram.com/kanmani_textiles/" target="_blank" rel="noopener noreferrer">Instagram (@kanmani_textiles)</a>
-      <a class="social-btn wa-btn" href="https://wa.me/919092531833" target="_blank" rel="noopener noreferrer">WhatsApp Store</a>
+      <a class="social-btn insta-btn" href="https://instagram.com/kanmani_textiles" target="_blank" rel="noopener">Instagram (@kanmani_textiles)</a>
+      <a class="social-btn wa-btn" href="https://wa.me/919092531833" target="_blank" rel="noopener">WhatsApp Store</a>
     </div>
   </header>
 
@@ -70,258 +121,209 @@
 
   <div class="container">
     <section id="tab-catalog">
-            <div class="grid">
+      <div class="grid">
         <div class="card">
           <img src="./1798717684149.png" alt="Soft Cotton Saree" style="width:100%;height:130px;object-fit:cover;display:block;" />
-          <div class="card-body"><div class="title">Soft Cotton Saree</div><div class="price">₹250</div><button type="button" class="btn btn-wa" onclick="orderWA('Soft Cotton Saree (₹250)')">Order on WhatsApp</button></div>
+          <div class="card-body">
+            <div class="title">Soft Cotton Saree</div>
+            <div class="price">₹250</div>
+            <button type="button" class="btn btn-wa" onclick="orderWA('Soft Cotton Saree (₹250)')">Order on WhatsApp</button>
+          </div>
         </div>
         <div class="card">
-          <img src="./1798718076225.png" alt="Daily Wear Nighty" style="width:100%;height:130px;object-fit:cover;display:block;" />
-          <div class="card-body"><div class="title">Daily Wear Nighty</div><div class="price">₹170</div><button type="button" class="btn btn-wa" onclick="orderWA('Daily Wear Nighty (₹170)')">Order on WhatsApp</button></div>
+          <img src="./1798718393926.png" alt="Daily Wear Nighty" style="width:100%;height:130px;object-fit:cover;display:block;" />
+          <div class="card-body">
+            <div class="title">Daily Wear Nighty</div>
+            <div class="price">₹170</div>
+            <button type="button" class="btn btn-wa" onclick="orderWA('Daily Wear Nighty (₹170)')">Order on WhatsApp</button>
+          </div>
         </div>
         <div class="card">
-          <img src="./1798718393926.png" alt="Trendy Kurti Top" style="width:100%;height:130px;object-fit:cover;display:block;" />
-          <div class="card-body"><div class="title">Trendy Kurti Top</div><div class="price">₹200</div><button type="button" class="btn btn-wa" onclick="orderWA('Trendy Kurti Top (₹200)')">Order on WhatsApp</button></div>
+          <img src="./1798718076225.png" alt="Trendy Kurti Top" style="width:100%;height:130px;object-fit:cover;display:block;" />
+          <div class="card-body">
+            <div class="title">Trendy Kurti Top</div>
+            <div class="price">₹200</div>
+            <button type="button" class="btn btn-wa" onclick="orderWA('Trendy Kurti Top (₹200)')">Order on WhatsApp</button>
+          </div>
         </div>
         <div class="card">
           <img src="./1798718445715.png" alt="Shirts" style="width:100%;height:130px;object-fit:cover;display:block;" />
-          <div class="card-body"><div class="title">Shirts</div><div class="price">₹350</div><button type="button" class="btn btn-wa" onclick="orderWA('Shirts (₹350)')">Order on WhatsApp</button></div>
+          <div class="card-body">
+            <div class="title">Shirts</div>
+            <div class="price">₹350</div>
+            <button type="button" class="btn btn-wa" onclick="orderWA('Shirts (₹350)')">Order on WhatsApp</button>
+          </div>
         </div>
       </div>
+    </section>
 
+    <section id="tab-stamp" class="hidden">
+      <div class="panel">
+        <h3>Loyalty Stamp Card (15 Stamps)</h3>
+        <p id="stampStatus" style="font-size:14px;color:var(--muted);">Enter your customer ID or phone to view stamps.</p>
+        <div class="row">
+          <input id="custId" type="text" placeholder="Customer ID / Phone (e.g. 9876543210)" />
+          <button type="button" class="btn btn-maroon" onclick="loadStamps()">Load</button>
+        </div>
+        <div id="stampGrid" class="stamp-grid"></div>
+        <div class="row">
+          <button type="button" class="btn btn-wa" onclick="addStamp()">+ Add Stamp</button>
+          <button type="button" class="btn btn-outline" onclick="resetStamps()">Reset Card</button>
+        </div>
+      </div>
     </section>
 
     <section id="tab-scratch" class="hidden">
       <div class="panel" style="text-align:center;">
         <h3>Reward Scratch Card</h3>
-        <p id="scratchHint" style="font-size:13px;color:#666;margin-top:6px;">Complete 5 stamps to unlock your Gift Coupon.</p>
+        <p id="scratchHint" style="font-size:14px;color:var(--muted);">Scratch the gold card below to reveal your offer.</p>
         <div class="scratch-wrap" id="scratchWrap">
-          <div class="prize hidden" id="prizeText">
+          <div class="prize hidden" id="prizeBox">
             GIFT COUPON<br />
-            <span style="font-size:13px;font-weight:600;margin-top:4px;">Kanmani Textiles Madurai</span>
+            <span id="prizeText" style="font-size:13px;font-weight:700;">₹50 OFF on ₹500+</span>
           </div>
-          <canvas id="scratchCanvas" width="340" height="170"></canvas>
+          <canvas id="scratchCanvas" width="300" height="150"></canvas>
         </div>
-        <div id="claimArea" class="hidden" style="margin-top:12px;">
-          <p style="font-size:13px;color:#16a34a;font-weight:600;margin-bottom:8px;">Show this screen to staff to collect your gift!</p>
-          <button type="button" class="btn btn-outline" onclick="requestReset()">Gift Claimed? Request Card Reset (0/5)</button>
-        </div>
+        <button type="button" class="btn btn-maroon" onclick="resetScratch()">New Scratch Card</button>
       </div>
     </section>
   </div>
 
   <footer>
-    <a href="https://www.instagram.com/kanmani_textiles/" target="_blank" rel="noopener noreferrer">Instagram</a>
-    ·
-    <a href="https://wa.me/919092531833" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a href="https://instagram.com/kanmani_textiles" target="_blank" rel="noopener">Instagram</a> ·
+    <a href="https://wa.me/919092531833" target="_blank" rel="noopener">WhatsApp</a>
   </footer>
 
   <script>
     const DB_URL = "https://kanmani-textiles-default-rtdb.firebaseio.com";
-    const STAFF_PIN = "6346";
-    const TOTAL_STAMPS = 5;
+    const PRIZES = ["₹50 OFF on ₹500+", "Free Dupatta on ₹999+", "10% OFF on Sarees", "₹100 OFF on ₹1200+"];
 
-    let customerId = localStorage.getItem("kt_cust_id");
-    if (!customerId) {
-      customerId = "cust_" + Math.random().toString(36).slice(2, 9);
-      localStorage.setItem("kt_cust_id", customerId);
-    }
-
-    let stamps = Number(localStorage.getItem("kt_stamps") || "0");
-    if (!Number.isFinite(stamps) || stamps < 0) stamps = 0;
-    let activeReqId = localStorage.getItem("kt_req_id") || "";
-    let staffUnlocked = false;
-
-    function switchTab(tab) {
-      const valid = ["catalog", "stamp", "scratch"].includes(tab) ? tab : "catalog";
-      document.querySelectorAll(".tab").forEach(function (el) {
-        el.classList.toggle("active", el.getAttribute("data-tab") === valid);
-      });
-      ["catalog", "stamp", "scratch"].forEach(function (name) {
-        const sec = document.getElementById("tab-" + name);
-        if (sec) sec.classList.toggle("hidden", name !== valid);
-      });
-      if (valid === "scratch") updateScratchLock();
+    function switchTab(name) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+      document.getElementById("tab-catalog").classList.toggle("hidden", name !== "catalog");
+      document.getElementById("tab-stamp").classList.toggle("hidden", name !== "stamp");
+      document.getElementById("tab-scratch").classList.toggle("hidden", name !== "scratch");
+      if (name === "scratch") initScratch();
     }
 
     function orderWA(item) {
-      const msg = encodeURIComponent("Hi Kanmani Textiles, I would like to order: " + item);
-      window.open("https://wa.me/919092531833?text=" + msg, "_blank");
+      const msg = encodeURIComponent("Hi Kanmani Textiles, I want to order: " + item);
+      window.open("https://wa.me/919092531833?text=" + msg, "_blank", "noopener");
     }
 
-    function renderStamps() {
+    function renderStamps(count) {
       const grid = document.getElementById("stampGrid");
-      if (!grid) return;
       grid.innerHTML = "";
-      for (let i = 1; i <= TOTAL_STAMPS; i++) {
+      for (let i = 1; i <= 15; i++) {
         const div = document.createElement("div");
-        div.className = "stamp" + (i <= stamps ? " done" : "");
-        div.textContent = i <= stamps ? "✓" : String(i);
+        div.className = "stamp" + (i <= count ? " filled" : "");
+        div.textContent = i;
         grid.appendChild(div);
       }
-      document.getElementById("stampStatus").textContent = "Stamps: " + stamps + " / " + TOTAL_STAMPS;
-      localStorage.setItem("kt_stamps", String(stamps));
-      updateScratchLock();
+      document.getElementById("stampStatus").textContent = "Stamps collected: " + count + " / 15";
     }
 
-    async function requestStamp() {
-      if (stamps >= TOTAL_STAMPS) {
-        alert("5 stamps completed! Open Scratch Card tab to claim your Gift Coupon.");
-        return;
-      }
-      const reqId = "req_" + Date.now();
-      activeReqId = reqId;
-      localStorage.setItem("kt_req_id", reqId);
-      const payload = { id: reqId, customerId: customerId, type: "stamp", status: "pending", createdAt: Date.now() };
+    function getCustKey() {
+      const val = (document.getElementById("custId").value || "guest").trim().replace(/[.#$[\]]/g, "_");
+      return val || "guest";
+    }
+
+    async function loadStamps() {
+      const key = getCustKey();
       try {
-        await fetch(DB_URL + "/stampRequests/" + reqId + ".json", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        document.getElementById("stampStatus").textContent = "Pending staff approval...";
-      } catch (e) {
-        alert("Network error. Please try again.");
-      }
-    }
-
-    async function requestReset() {
-      const reqId = "rst_" + Date.now();
-      activeReqId = reqId;
-      localStorage.setItem("kt_req_id", reqId);
-      const payload = { id: reqId, customerId: customerId, type: "reset", status: "pending", createdAt: Date.now() };
-      try {
-        await fetch(DB_URL + "/stampRequests/" + reqId + ".json", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        alert("Reset request sent! Ask staff to approve in Staff Panel.");
-      } catch (e) {
-        alert("Network error. Please try again.");
-      }
-    }
-
-    function unlockStaff() {
-      const pin = document.getElementById("staffPin").value.trim();
-      if (pin !== STAFF_PIN) {
-        alert("Invalid PIN");
-        return;
-      }
-      staffUnlocked = true;
-      document.getElementById("pinBox").classList.add("hidden");
-      document.getElementById("staffPanel").classList.remove("hidden");
-      pollRequests();
-    }
-
-    async function decideRequest(reqId, status) {
-      try {
-        await fetch(DB_URL + "/stampRequests/" + reqId + ".json", {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ status: status, decidedAt: Date.now() })
-        });
-        pollRequests();
-      } catch (e) {}
-    }
-
-    async function pollRequests() {
-      try {
-        const res = await fetch(DB_URL + "/stampRequests.json");
+        const res = await fetch(`${DB_URL}/stamps/${key}.json`);
         const data = await res.json();
-        const entries = data ? Object.values(data) : [];
-
-        if (activeReqId) {
-          const mine = entries.find(function (r) { return r.id === activeReqId; });
-          if (mine && mine.status === "accepted") {
-            if (mine.type === "reset") {
-              stamps = 0;
-              initScratch();
-              document.getElementById("stampStatus").textContent = "Card reset! Stamps: 0 / 5";
-            } else {
-              stamps = Math.min(TOTAL_STAMPS, stamps + 1);
-            }
-            activeReqId = "";
-            localStorage.removeItem("kt_req_id");
-            renderStamps();
-          } else if (mine && mine.status === "rejected") {
-            activeReqId = "";
-            localStorage.removeItem("kt_req_id");
-            document.getElementById("stampStatus").textContent = "Request declined. Stamps: " + stamps + " / " + TOTAL_STAMPS;
-          }
-        }
-
-        if (staffUnlocked) {
-          const pending = entries.filter(function (r) { return r.status === "pending"; });
-          const list = document.getElementById("pendingList");
-          list.innerHTML = pending.length ? "" : "<p style='font-size:13px;color:#777;margin-top:8px;'>No pending requests.</p>";
-          pending.forEach(function (r) {
-            const isReset = r.type === "reset";
-            const row = document.createElement("div");
-            row.className = "req-item";
-            row.innerHTML =
-              "<span style='font-size:13px;'><b>" + r.customerId + "</b> <small>(" + (isReset ? "Reset 0/5" : "Add Stamp") + ")</small></span>" +
-              "<div class='req-actions'>" +
-                "<button type='button' class='small-btn " + (isReset ? "reset" : "accept") + "' onclick=\"decideRequest('" + r.id + "','accepted')\">" + (isReset ? "Reset ✓" : "Accept ✓") + "</button>" +
-                "<button type='button' class='small-btn reject' onclick=\"decideRequest('" + r.id + "','rejected')\">Decline</button>" +
-              "</div>";
-            list.appendChild(row);
-          });
-        }
-      } catch (e) {}
+        const count = Number(data?.count || 0);
+        localStorage.setItem("kt_stamp_" + key, String(count));
+        renderStamps(count);
+      } catch {
+        const count = Number(localStorage.getItem("kt_stamp_" + key) || 0);
+        renderStamps(count);
+      }
     }
 
-    function updateScratchLock() {
-      const unlocked = stamps >= TOTAL_STAMPS;
-      document.getElementById("scratchHint").textContent = unlocked
-        ? "Unlocked! Scratch the card below to reveal your Gift Coupon."
-        : "Complete " + (TOTAL_STAMPS - stamps) + " more stamp(s) to unlock.";
-      const canvas = document.getElementById("scratchCanvas");
-      const prize = document.getElementById("prizeText");
-      const claimArea = document.getElementById("claimArea");
-      canvas.style.pointerEvents = unlocked ? "auto" : "none";
-      canvas.style.opacity = "1";
-      prize.classList.toggle("hidden", !unlocked);
-      claimArea.classList.toggle("hidden", !unlocked);
+    async function addStamp() {
+      const key = getCustKey();
+      const current = Number(localStorage.getItem("kt_stamp_" + key) || 0);
+      const next = current >= 15 ? 15 : current + 1;
+      localStorage.setItem("kt_stamp_" + key, String(next));
+      renderStamps(next);
+      try {
+        await fetch(`${DB_URL}/stamps/${key}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ count: next, updatedAt: Date.now() })
+        });
+      } catch {}
     }
 
+    async function resetStamps() {
+      const key = getCustKey();
+      localStorage.setItem("kt_stamp_" + key, "0");
+      renderStamps(0);
+      try {
+        await fetch(`${DB_URL}/stamps/${key}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ count: 0, updatedAt: Date.now() })
+        });
+      } catch {}
+    }
+
+    let scratchReady = false;
     function initScratch() {
-      const canvas = document.getElementById("scratchCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "#7b1e3a";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#fff";
-      ctx.font = "bold 18px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("SCRATCH HERE", canvas.width / 2, canvas.height / 2 + 6);
+      if (scratchReady) return;
+      scratchReady = true;
+      resetScratch();
 
+      const canvas = document.getElementById("scratchCanvas");
+      const ctx = canvas.getContext("2d");
       let drawing = false;
-      function scratchAt(e) {
-        if (!drawing || stamps < TOTAL_STAMPS) return;
+
+      function scratchAt(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
-        const pt = e.touches ? e.touches[0] : e;
-        const x = ((pt.clientX - rect.left) / rect.width) * canvas.width;
-        const y = ((pt.clientY - rect.top) / rect.height) * canvas.height;
+        const x = (clientX - rect.left) * (canvas.width / rect.width);
+        const y = (clientY - rect.top) * (canvas.height / rect.height);
         ctx.globalCompositeOperation = "destination-out";
         ctx.beginPath();
-        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.arc(x, y, 20, 0, Math.PI * 2);
         ctx.fill();
+        checkReveal();
       }
 
-      canvas.onmousedown = function () { drawing = true; };
-      window.onmouseup = function () { drawing = false; };
-      canvas.onmousemove = scratchAt;
-      canvas.ontouchstart = function () { drawing = true; };
-      window.ontouchend = function () { drawing = false; };
-      canvas.ontouchmove = scratchAt;
+      function checkReveal() {
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparent = 0;
+        for (let i = 3; i < pixels.length; i += 4) if (pixels[i] < 128) transparent++;
+        if (transparent / (canvas.width * canvas.height) > 0.35) {
+          canvas.style.opacity = "0";
+          document.getElementById("scratchHint").textContent = "Offer unlocked! Screenshot to claim at Kanmani Textiles.";
+        }
+      }
+
+      canvas.addEventListener("pointerdown", e => { drawing = true; scratchAt(e.clientX, e.clientY); });
+      canvas.addEventListener("pointermove", e => { if (drawing) scratchAt(e.clientX, e.clientY); });
+      window.addEventListener("pointerup", () => { drawing = false; });
     }
 
-    renderStamps();
-    initScratch();
-    pollRequests();
-    setInterval(pollRequests, 3000);
+    function resetScratch() {
+      const canvas = document.getElementById("scratchCanvas");
+      const ctx = canvas.getContext("2d");
+      const prize = PRIZES[Math.floor(Math.random() * PRIZES.length)];
+      document.getElementById("prizeText").textContent = prize;
+      document.getElementById("prizeBox").classList.remove("hidden");
+      canvas.style.opacity = "1";
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#d4a017";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#4f0d1e";
+      ctx.font = "bold 18px system-ui";
+      ctx.textAlign = "center";
+      ctx.fillText("SCRATCH HERE", canvas.width / 2, canvas.height / 2 + 6);
+      document.getElementById("scratchHint").textContent = "Scratch the gold card below to reveal your offer.";
+    }
+
+    renderStamps(0);
   </script>
 </body>
 </html>
